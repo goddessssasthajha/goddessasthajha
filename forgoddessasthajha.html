@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Goddess astha jha 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+    border-radius: 25px;
+    position: relative;
+    color: white;
+    width: 320px;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("photo.jpg") center/cover no-repeat;
+    filter: blur(8px) brightness(0.5);
+    z-index: -1;
+    border-radius: 25px;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+p {
+    font-size: 1.05em;
+}
+
+.her-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    margin-top: 15px;
+}
+
+/* BUTTON AREA */
+.buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 120px; /* IMPORTANT */
+}
+
+/* common button */
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1em;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.25s;
+}
+
+/* YES button fixed */
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* NO button below YES */
+#noBtn {
+    background: white;
+    color: #ff4d6d;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 1.3em;
+    display: none;
+}
+
+.heart {
+    position: fixed;
+    animation: floatUp 6s linear infinite;
+    font-size: 22px;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine Astha ji? 💘</h1>
+
+    <p>
+        Teri aankhon mein gehra sa ek khwaab dikhta hai,<br>
+        Dil mera har dafa bas tera hi naam likhta hai ✨
+    </p>
+
+    <img src="goddess1.jpeg" class="her-photo">
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="message">OMG SHE SAID YES 😭💖</div>
+</div>
+
+<audio id="bgMusic" src="Tu Jaane Na.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttonsBox = document.querySelector(".buttons");
+const msg = document.getElementById("message");
+const music = document.getElementById("bgMusic");
+
+/* NO button moves LEFT-RIGHT only */
+noBtn.addEventListener("mouseenter", () => {
+    const maxX = buttonsBox.clientWidth - noBtn.offsetWidth;
+    const x = Math.random() * maxX;
+    noBtn.style.left = x + "px";
+});
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+    msg.style.display = "block";
+    music.volume = 0.4;
+    music.play();
+    hearts();
+});
+
+/* hearts */
+function hearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
